@@ -37,6 +37,7 @@ function Button({
   className,
   variant = "default",
   size = "default",
+  children,
   ...props
 }: ButtonProps) {
   return (
@@ -47,6 +48,7 @@ function Button({
       {variant === "default" && (
         <span aria-hidden="true" className="facet-edge-sm" />
       )}
+      {children}
     </button>
   );
 }
