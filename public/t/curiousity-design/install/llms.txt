@@ -1,0 +1,73 @@
+# Curiosity Design — Component System & shadcn Registry
+
+> Curiosity Design is a dark-navy, square-cornered component system with a top-right "fox-facet" cut, springy press motion, and a favicon-blue accent. It ships 12 shadcn-compatible UI components plus documentation, design tokens, and an installable shadcn registry.
+
+## Install
+
+### Via shadcn registry (recommended)
+
+Add the namespace to `components.json`:
+
+```json
+{
+  "registries": {
+    "@curiosity-ui": "https://curiousity-design.vercel.app/t/curiousity-design/components/registry/items/{name}.json"
+  }
+}
+```
+
+Then install a component:
+
+```bash
+npx shadcn@latest add @curiosity-ui/button
+```
+
+### Via direct URL
+
+```bash
+npx shadcn@latest add https://curiousity-design.vercel.app/t/curiousity-design/components/registry/items/button.json
+```
+
+### Registry index
+
+https://curiousity-design.vercel.app/t/curiousity-design/components/registry/index.json
+
+## Available components
+
+- **Avatar** — square image with fallback text
+- **Badge** — label chip (default/accent/outline)
+- **BottomNavbar** — fixed mobile navigation bar
+- **Button** — primary action (variants: default/outline/ghost; sizes: sm/default/lg/icon)
+- **Card** — square navy surface with header/title/description/content/footer slots
+- **Dialog** — native dialog wrapper
+- **Input** — single-line input or textarea
+- **LanguageBadge** — language chip with optional Iconify icon
+- **Link** — inline anchor
+- **RepoPlaceholder** — empty/loading/error placeholder
+- **Separator** — horizontal or vertical divider
+- **Skeleton** — placeholder bar with opacity pulse
+
+## Usage
+
+Components are installed into `src/components/ui/` and `src/lib/utils.ts` (the `cn()` helper). Import from `@/components/ui/<name>`.
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function Example() {
+  return <Button variant="outline" size="sm">Cancel</Button>;
+}
+```
+
+## Design tokens
+
+Single dark navy theme, no light mode. Canvas `#030409`, accent `#7393e8` (text) / `#193d9a` (solid), border `var(--border)`. Square corners (`rounded-none`), fox-facet cut on the top-right of cards and primary buttons. Spring press bounce 180ms. Reduced motion honored.
+
+See `/docs/tokens` for the full token reference.
+
+## Links
+
+- Catalog: https://curiousity-design.vercel.app/t/curiousity-design/
+- Docs: https://curiousity-design.vercel.app/t/curiousity-design/docs
+- Design rules: https://curiousity-design.vercel.app/t/curiousity-design/docs/design
+- GitHub: https://github.com/razaelmahasaputra/curiousity-design
