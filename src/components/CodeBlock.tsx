@@ -1,3 +1,4 @@
+import { Copy } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
@@ -34,7 +35,8 @@ export function CodeBlock({ code, label, singleLine = false }: CodeBlockProps) {
           aria-label={`Copy ${label ?? "code"}`}
           className="min-h-11 sm:min-h-8"
         >
-          {copied ? "Copied" : "Copy"}
+          <Copy className="shrink-0 size-3.5" aria-hidden="true" />
+          <span>{copied ? "Copied" : "Copy"}</span>
         </Button>
       </div>
       <div

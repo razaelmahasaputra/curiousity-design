@@ -53,12 +53,10 @@ export function HomePage({
         <div className="mt-8 flex flex-wrap gap-3">
           <a
             href="#catalog"
-            className={buttonVariants({ variant: "default" }) + " relative min-h-11"}
+            className={buttonVariants({ variant: "default" }) + " relative min-h-11 pr-6"}
           >
-            <span className="facet-cut-sm block">
-              <span aria-hidden="true" className="facet-edge-sm" />
-              Browse components
-            </span>
+            <span aria-hidden="true" className="facet-edge-sm" />
+            Browse components
           </a>
           <a
             href="/docs"
