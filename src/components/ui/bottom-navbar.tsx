@@ -57,9 +57,12 @@ const BottomNavbarItem = ({
   const isActive = activeIndex === index;
 
   return (
-    <button
-      type="button"
-      onClick={() => onItemClick(index, item)}
+    <a
+      href={item.href}
+      onClick={(e) => {
+        e.preventDefault();
+        onItemClick(index, item);
+      }}
       aria-current={isActive ? "page" : undefined}
       aria-label={item.label}
       data-active={isActive}
@@ -85,7 +88,7 @@ const BottomNavbarItem = ({
       >
         {item.label}
       </span>
-    </button>
+    </a>
   );
 };
 

@@ -53,10 +53,12 @@ export function HomePage({
         <div className="mt-8 flex flex-wrap gap-3">
           <a
             href="#catalog"
-            className={buttonVariants({ variant: "default" }) + " facet-cut-sm relative min-h-11"}
+            className={buttonVariants({ variant: "default" }) + " relative min-h-11"}
           >
-            <span aria-hidden="true" className="facet-edge-sm" />
-            Browse components
+            <span className="facet-cut-sm block">
+              <span aria-hidden="true" className="facet-edge-sm" />
+              Browse components
+            </span>
           </a>
           <a
             href="/docs"
@@ -128,7 +130,7 @@ export function HomePage({
             {filtered.map((component) => (
               <Card
                 key={component.slug}
-                className="facet-cut relative transition-colors duration-150 ease-out hover:border-[var(--accent)]"
+                className="facet-cut relative transition-colors duration-150 ease-out"
               >
                 <span aria-hidden="true" className="facet-edge" />
                 <CardHeader>
@@ -153,7 +155,7 @@ export function HomePage({
                     onClick={navClick(`/components/${component.slug}`)}
                     className="text-xs font-semibold"
                   >
-                    View docs
+                    View docs for {component.name}
                   </Link>
                 </CardContent>
               </Card>

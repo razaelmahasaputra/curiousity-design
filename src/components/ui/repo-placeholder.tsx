@@ -84,7 +84,6 @@ export function RepoPlaceholder({
               type="button"
               onClick={onRetry}
               className="inline-flex items-center justify-center gap-2 rounded-none border border-[var(--accent-solid)] bg-[var(--accent-solid)] px-4 py-2 text-sm font-semibold text-[var(--accent-fg)] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-[var(--focus)] focus-visible:outline-offset-2 cursor-pointer press-bounce"
-              aria-label="Retry loading repository"
             >
               <span aria-hidden="true" className="facet-edge-sm" />
               Try again

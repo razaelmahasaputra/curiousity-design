@@ -27,7 +27,7 @@ function Input({ className, as = "input", ...props }: InputComponentProps) {
       className={cn(
         // Curiosity Design: square corners, navy canvas surface, neutral border,
         // favicon-blue focus ring. No rounded UI anywhere.
-        "flex w-full rounded-none border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors duration-150 ease-out disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus)] disabled:bg-[var(--surface-muted)]",
+        "flex w-full rounded-none border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-base text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors duration-150 ease-out disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus)] disabled:bg-[var(--surface-muted)]",
         as === "textarea" && "resize-none",
         className,
       )}

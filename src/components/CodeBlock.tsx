@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
 
 interface CodeBlockProps {
@@ -37,7 +38,15 @@ export function CodeBlock({ code, label, singleLine = false }: CodeBlockProps) {
         </Button>
       </div>
       <div
-        className={singleLine ? "overflow-x-auto px-3 py-3" : "overflow-x-auto p-4"}
+        className={cn(
+          singleLine
+            ? "overflow-x-auto px-3 py-3"
+            : "overflow-x-auto p-4",
+          "focus-visible:outline-2 focus-visible:outline-[var(--focus)] focus-visible:outline-offset-2"
+        )}
+        tabIndex={0}
+        role="region"
+        aria-label={`Kode${label ? ` ${label}` : ""}`}
       >
         <pre className="m-0 font-mono text-[13px] leading-relaxed text-[var(--text-primary)] whitespace-pre">
           <code>{code}</code>

@@ -10,8 +10,38 @@ export function normalizePath(path: string): string {
 export function useRoute() {
   const [path, setPath] = useState(() => normalizePath(window.location.pathname));
 
+  let routeAnnouncer: HTMLElement | null = null;
+
+  const getRouteAnnouncer = () => {
+    if (!routeAnnouncer) {
+      routeAnnouncer = document.createElement("div");
+      routeAnnouncer.setAttribute("aria-live", "polite");
+      routeAnnouncer.setAttribute("aria-atomic", "true");
+      routeAnnouncer.style.position = "absolute";
+      routeAnnouncer.style.width = "1px";
+      routeAnnouncer.style.height = "1px";
+      routeAnnouncer.style.padding = "0";
+      routeAnnouncer.style.margin = "-1px";
+      routeAnnouncer.style.overflow = "hidden";
+      routeAnnouncer.style.border = "0";
+      routeAnnouncer.style.clip = "rect(0, 0, 0, 0)";
+      routeAnnouncer.style.whiteSpace = "nowrap";
+      document.body.appendChild(routeAnnouncer);
+    }
+    return routeAnnouncer;
+  };
+
   useEffect(() => {
-    const onPopState = () => setPath(normalizePath(window.location.pathname));
+    const onPopState = () => {
+      const next = normalizePath(window.location.pathname);
+      setPath(next);
+      window.scrollTo(0, 0);
+      const main = document.getElementById("main");
+      if (main) {
+        main.focus({ preventScroll: true });
+      }
+      getRouteAnnouncer().textContent = `Navigated to ${next}.`;
+    };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);

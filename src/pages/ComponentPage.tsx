@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent } from "react";
+import { useCallback, useEffect, useState, type MouseEvent } from "react";
 import { Badge } from "../components/ui/badge";
 import { CodeBlock } from "../components/CodeBlock";
 import { ComponentPreview } from "../components/ComponentPreview";
@@ -38,8 +38,9 @@ export function ComponentPage({
     `/components/${slug}`,
   );
 
-  useEffect(() => {
+  const loadRegistry = useCallback(() => {
     let active = true;
+    setRegistryError(null);
     fetch(`${REGISTRY_BASE}/items/${slug}.json`)
       .then((response) => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -49,12 +50,18 @@ export function ComponentPage({
         if (active) setRegistry({ slug, item });
       })
       .catch(() => {
-        if (active) setRegistryError({ slug, message: "The registry item could not be loaded." });
+        if (active)
+          setRegistryError({ slug, message: "The registry item could not be loaded." });
       });
     return () => {
       active = false;
     };
   }, [slug]);
+
+  useEffect(() => {
+    const cancel = loadRegistry();
+    return () => cancel();
+  }, [slug, loadRegistry]);
 
   const currentRegistry = registry?.slug === slug ? registry.item : null;
   const currentError = registryError?.slug === slug ? registryError.message : null;
@@ -152,7 +159,12 @@ export function ComponentPage({
         <h2 id="api-heading" className="text-xl font-bold">
           API
         </h2>
-        <div className="mt-4 overflow-x-auto border border-[var(--border)]">
+        <div
+          className="mt-4 overflow-x-auto border border-[var(--border)] focus-visible:outline-2 focus-visible:outline-[var(--focus)] focus-visible:outline-offset-2"
+          tabIndex={0}
+          role="region"
+          aria-label="Tabel API komponen"
+        >
           <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
             <thead>
               <tr className="bg-[var(--surface-muted)] text-xs uppercase tracking-wide text-[var(--text-secondary)]">
@@ -189,15 +201,24 @@ export function ComponentPage({
           Source & dependencies
         </h2>
         {currentError ? (
-          <p role="alert" className="mt-4 text-sm text-[var(--text-secondary)]">
-            {currentError} You can still open the{" "}
-            <Link href={`${REGISTRY_BASE}/index.json`} onClick={navClick(`${REGISTRY_BASE}/index.json`)}>
-              registry index
-            </Link>
-            .
-          </p>
+          <>
+            <p role="alert" className="mt-4 text-sm text-[var(--text-secondary)]">
+              {currentError} You can still open the{" "}
+              <Link href={`${REGISTRY_BASE}/index.json`} onClick={navClick(`${REGISTRY_BASE}/index.json`)}>
+                registry index
+              </Link>
+              .
+            </p>
+            <button
+              type="button"
+              onClick={loadRegistry}
+              className="mt-3 inline-flex items-center gap-1.5 rounded-none border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--surface-muted)] focus-visible:outline-2 focus-visible:outline-[var(--focus)] focus-visible:outline-offset-2"
+            >
+              Coba lagi
+            </button>
+          </>
         ) : currentRegistry ? (
-          <div className="mt-4 grid gap-4">
+          <div className="mt-4 grid grid-cols-1 gap-4 min-w-0">
             <div className="flex flex-wrap gap-2">
               {currentRegistry.dependencies.map((dep) => (
                 <Badge key={dep}>{dep}</Badge>
@@ -208,9 +229,19 @@ export function ComponentPage({
             ))}
           </div>
         ) : (
-          <p role="status" className="mt-4 text-sm text-[var(--text-muted)]">
-            Loading registry source...
-          </p>
+          <>
+            <div
+              role="status"
+              aria-label="Loading registry source"
+              className="mt-4 flex w-[32%] gap-2"
+            >
+              <div className="h-4 w-full skeleton-bar rounded-none" />
+              <div className="h-4 w-[60%] skeleton-bar rounded-none" />
+            </div>
+            <p role="status" className="mt-2 text-sm text-[var(--text-muted)]">
+              Loading registry source...
+            </p>
+          </>
         )}
       </section>
 

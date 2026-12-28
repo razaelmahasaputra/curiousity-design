@@ -56,7 +56,7 @@ export function DocsPage({
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-10 md:py-14">
-      <nav aria-label="Documentation sections" className="flex flex-wrap gap-2">
+      <nav aria-label="Documentation sections" className="flex flex-wrap gap-2 hidden lg:flex">
         {[
           { label: "Getting started", href: "/docs", active: isStart },
           { label: "Design tokens", href: "/docs/tokens", active: isTokens },
@@ -81,7 +81,7 @@ export function DocsPage({
       <Separator className="my-8" />
 
       {isStart ? (
-        <article className="grid gap-8">
+        <article className="grid grid-cols-1 gap-8 min-w-0">
           <header>
             <Badge variant="accent">Documentation</Badge>
             <h1 className="mt-4 text-3xl md:text-4xl font-extrabold tracking-tight">
@@ -114,8 +114,8 @@ export function DocsPage({
 
           <section aria-labelledby="registry-heading">
             <h2 id="registry-heading" className="text-xl font-bold">1. Register the registry</h2>
-            <p className="mt-2 text-sm text-[var(--text-secondary)]">
-              Add the <code className="font-mono">curiosity-ui</code> namespace to your{" "}
+            <p className="mt-2 text-base text-[var(--text-secondary)] leading-relaxed max-w-[65ch]">
+              Add the <code className="font-mono">@curiosity-ui</code> namespace to your{" "}
               <code className="font-mono">components.json</code>:
             </p>
             <div className="mt-4">
@@ -128,7 +128,7 @@ export function DocsPage({
             <div className="mt-4">
               <CodeBlock code="npx shadcn@latest add @curiosity-ui/button" label="Terminal" singleLine />
             </div>
-            <p className="mt-3 text-sm text-[var(--text-secondary)]">
+            <p className="mt-3 text-base text-[var(--text-secondary)] leading-relaxed max-w-[65ch]">
               Each registry item contains its component file and{" "}
               <code className="font-mono">lib/utils.ts</code>, plus the npm dependencies it needs.
               You can also fetch a single item directly:
@@ -144,14 +144,19 @@ export function DocsPage({
 
           <section aria-labelledby="all-heading">
             <h2 id="all-heading" className="text-xl font-bold">All components</h2>
-            <p className="mt-2 text-sm text-[var(--text-secondary)]">
+            <p className="mt-2 text-base text-[var(--text-secondary)] leading-relaxed max-w-[65ch]">
               Twelve items are published in the{" "}
               <Link href={`${REGISTRY_BASE}/index.json`} onClick={navClick(`${REGISTRY_BASE}/index.json`)}>
                 registry index
               </Link>
               :
             </p>
-            <div className="mt-4 overflow-x-auto border border-[var(--border)]">
+            <div
+              className="mt-4 overflow-x-auto border border-[var(--border)] focus-visible:outline-2 focus-visible:outline-[var(--focus)] focus-visible:outline-offset-2"
+              tabIndex={0}
+              role="region"
+              aria-label="Tabel semua komponen"
+            >
               <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
                 <thead>
                   <tr className="bg-[var(--surface-muted)] text-xs uppercase tracking-wide text-[var(--text-secondary)]">
@@ -181,7 +186,7 @@ export function DocsPage({
           </section>
         </article>
       ) : isTokens ? (
-        <article className="grid gap-8">
+        <article className="grid grid-cols-1 gap-8 min-w-0">
           <header>
             <Badge variant="accent">Design tokens</Badge>
             <h1 className="mt-4 text-3xl md:text-4xl font-extrabold tracking-tight">
@@ -196,7 +201,12 @@ export function DocsPage({
 
           <section aria-labelledby="color-heading">
             <h2 id="color-heading" className="text-xl font-bold">Colors</h2>
-            <div className="mt-4 overflow-x-auto border border-[var(--border)]">
+            <div
+              className="mt-4 overflow-x-auto border border-[var(--border)] focus-visible:outline-2 focus-visible:outline-[var(--focus)] focus-visible:outline-offset-2"
+              tabIndex={0}
+              role="region"
+              aria-label="Tabel design tokens"
+            >
               <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
                 <thead>
                   <tr className="bg-[var(--surface-muted)] text-xs uppercase tracking-wide text-[var(--text-secondary)]">
@@ -233,7 +243,7 @@ export function DocsPage({
 
           <section aria-labelledby="type-heading">
             <h2 id="type-heading" className="text-xl font-bold">Typography</h2>
-            <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
+            <p className="mt-2 text-base text-[var(--text-secondary)] leading-relaxed max-w-[65ch]">
               The system font stack keeps text instant and platform-native:
               <code className="font-mono text-[var(--accent)]"> system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans-serif</code>.
               Prose inherits 16px; labels and dense descriptions use 14px; captions floor at 12px.
@@ -270,7 +280,7 @@ export function DocsPage({
           </section>
         </article>
       ) : (
-        <article className="grid gap-8">
+        <article className="grid grid-cols-1 gap-8 min-w-0">
           <header>
             <Badge variant="accent">Design rules</Badge>
             <h1 className="mt-4 text-3xl md:text-4xl font-extrabold tracking-tight">

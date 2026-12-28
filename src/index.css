@@ -23,7 +23,7 @@
   --text-primary: #ffffff;
   --text-secondary: #b6bcc8;
   --text-muted: #858b99;
-  --border: #4d566b;
+  --border: #6b7280;
   --accent: #7393e8;
   --accent-solid: #193d9a;
   --accent-fg: #ffffff;
@@ -264,7 +264,7 @@ label[for],
 button:not(:disabled):active,
 a[href]:active,
 [role="button"]:active {
-  scale: 0.97;
+  transform: scale(0.97);
 }
 
 h1,

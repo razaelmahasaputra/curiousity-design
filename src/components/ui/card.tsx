@@ -7,8 +7,6 @@ const Card = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    role="region"
-    aria-label="Card"
     className={cn(
       "rounded-none border border-[var(--border)] bg-[var(--bg)] text-[var(--text-primary)]",
       className,

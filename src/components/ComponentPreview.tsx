@@ -39,8 +39,15 @@ function ControlRow({
   onChange: (next: string) => void;
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <span className="text-xs font-semibold text-[var(--text-muted)] mr-1">
+    <div
+      role="group"
+      aria-labelledby={`control-row-${label.toLowerCase().replace(/\s+/g, '-')}`}
+      className="flex flex-wrap items-center gap-2"
+    >
+      <span
+        id={`control-row-${label.toLowerCase().replace(/\s+/g, '-')}`}
+        className="text-xs font-semibold text-[var(--text-muted)] mr-1"
+      >
         {label}
       </span>
       {options.map((option) => {
@@ -199,11 +206,11 @@ function DialogDemo() {
       <span className="text-sm text-[var(--text-secondary)]">
         Native dialog, Escape closes it.
       </span>
-      <Dialog id="demo-dialog">
+      <Dialog id="demo-dialog" aria-labelledby="demo-dialog-title" aria-describedby="demo-dialog-description">
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Dialog title</DialogTitle>
-            <DialogDescription>
+            <DialogTitle id="demo-dialog-title">Dialog title</DialogTitle>
+            <DialogDescription id="demo-dialog-description">
               Floating panel with a square inner surface and low-dose glass frame.
             </DialogDescription>
           </DialogHeader>
