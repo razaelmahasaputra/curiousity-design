@@ -1,14 +1,38 @@
 import { useCallback, useEffect, useState, type MouseEvent } from "react";
 
-export const ORIGIN = "https://curiousity-design.vercel.app";
+export const BASE_PATH = "/t/curiousity-design";
 
 export function normalizePath(path: string): string {
   const trimmed = path.replace(/\/+$/, "");
   return trimmed === "" ? "/" : trimmed;
 }
 
+export function isMounted(): boolean {
+  const pathname = normalizePath(window.location.pathname);
+  return pathname === BASE_PATH || pathname.startsWith(`${BASE_PATH}/`);
+}
+
+export function stripBase(pathname: string): string {
+  const normalized = normalizePath(pathname);
+  if (!isMounted()) return normalized;
+  if (normalized === BASE_PATH) return "/";
+  if (normalized.startsWith(`${BASE_PATH}/`)) {
+    return normalized.slice(BASE_PATH.length);
+  }
+  return normalized;
+}
+
+export function prefixPath(path: string): string {
+  const normalized = normalizePath(path);
+  if (!isMounted()) return normalized;
+  if (normalized === BASE_PATH || normalized.startsWith(`${BASE_PATH}/`)) {
+    return normalized;
+  }
+  return normalized === "/" ? BASE_PATH : `${BASE_PATH}${normalized}`;
+}
+
 export function useRoute() {
-  const [path, setPath] = useState(() => normalizePath(window.location.pathname));
+  const [path, setPath] = useState(() => stripBase(window.location.pathname));
 
   let routeAnnouncer: HTMLElement | null = null;
 
@@ -33,7 +57,7 @@ export function useRoute() {
 
   useEffect(() => {
     const onPopState = () => {
-      const next = normalizePath(window.location.pathname);
+      const next = stripBase(window.location.pathname);
       setPath(next);
       window.scrollTo(0, 0);
       const main = document.getElementById("main");
@@ -48,8 +72,8 @@ export function useRoute() {
 
   const navigate = useCallback((next: string) => {
     const normalized = normalizePath(next);
-    if (normalized !== normalizePath(window.location.pathname)) {
-      window.history.pushState({}, "", normalized);
+    if (normalized !== stripBase(window.location.pathname)) {
+      window.history.pushState({}, "", prefixPath(normalized));
     }
     setPath(normalized);
     window.scrollTo(0, 0);
@@ -83,7 +107,7 @@ export function useRoute() {
 export function usePageMeta(title: string, description: string, path: string) {
   useEffect(() => {
     document.title = `${title} · Curiosity Design`;
-    const url = ORIGIN + normalizePath(path);
+    const url = window.location.origin + prefixPath(normalizePath(path));
     const setContent = (selector: string, value: string) => {
       document.head.querySelector(selector)?.setAttribute("content", value);
     };

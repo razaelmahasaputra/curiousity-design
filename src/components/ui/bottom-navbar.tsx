@@ -1,4 +1,5 @@
 import * as React from "react";
+import { prefixPath } from "../../lib/router";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { Home, User, Mail, type LucideProps } from "lucide-react";
@@ -58,7 +59,7 @@ const BottomNavbarItem = ({
 
   return (
     <a
-      href={item.href}
+      href={prefixPath(item.href)}
       onClick={(e) => {
         e.preventDefault();
         onItemClick(index, item);

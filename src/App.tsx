@@ -2,7 +2,7 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { BottomNavbar } from "./components/ui/bottom-navbar";
 import { Link } from "./components/ui/link";
 import { COMPONENTS, REGISTRY_BASE } from "./data/catalog";
-import { usePageMeta, useRoute } from "./lib/router";
+import { usePageMeta, useRoute, prefixPath } from "./lib/router";
 import { ComponentPage } from "./pages/ComponentPage";
 import { DocsPage } from "./pages/DocsPage";
 import { HomePage } from "./pages/HomePage";
@@ -91,12 +91,12 @@ export default function App() {
       <header className="sticky top-0 z-40 bg-[var(--surface)] border-b border-[var(--border)] pt-[env(safe-area-inset-top)]">
         <div className="max-w-7xl mx-auto w-full px-4 md:px-8 min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
           <a
-            href="/"
+            href={prefixPath("/")}
             onClick={navClick("/")}
             aria-label="Curiosity Design home"
             className="flex min-w-0 items-center gap-2 text-base md:text-lg font-bold text-[var(--accent)]"
           >
-            <img src="/transparent.png" alt="" width={32} height={32} className="w-8 h-8 object-contain" />
+            <img src={`${import.meta.env.BASE_URL}transparent.png`} alt="" width={32} height={32} className="w-8 h-8 object-contain" />
             <span>Curiosity Design</span>
           </a>
 
@@ -105,7 +105,7 @@ export default function App() {
               {topNav.map((item) => (
                 <a
                   key={item.href}
-                  href={item.href}
+                  href={prefixPath(item.href)}
                   onClick={navClick(item.href)}
                   aria-current={item.active ? "page" : undefined}
                   className={`inline-flex items-center min-h-11 px-4 text-sm rounded-none transition-colors duration-150 ease-out ${
@@ -135,7 +135,7 @@ export default function App() {
               {topNav.slice(1).map((item) => (
                 <li key={item.href}>
                   <a
-                    href={item.href}
+                    href={prefixPath(item.href)}
                     onClick={navClick(item.href)}
                     aria-current={item.active ? "page" : undefined}
                     className={`block px-2 py-2 text-sm rounded-none transition-colors duration-150 ease-out ${
@@ -160,7 +160,7 @@ export default function App() {
                 return (
                   <li key={component.slug}>
                     <a
-                      href={href}
+                      href={prefixPath(href)}
                       onClick={navClick(href)}
                       aria-current={active ? "page" : undefined}
                       className={`block px-2 py-2 text-sm rounded-none transition-colors duration-150 ease-out ${

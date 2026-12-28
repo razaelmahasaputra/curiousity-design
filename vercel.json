@@ -1,6 +1,15 @@
 {
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/t/curiousity-design/assets/:path*", "destination": "/assets/:path*" },
+    { "source": "/t/curiousity-design/favicon.ico", "destination": "/favicon.ico" },
+    { "source": "/t/curiousity-design/favicon-32x32.png", "destination": "/favicon-32x32.png" },
+    { "source": "/t/curiousity-design/favicon-16x16.png", "destination": "/favicon-16x16.png" },
+    { "source": "/t/curiousity-design/apple-touch-icon.png", "destination": "/apple-touch-icon.png" },
+    { "source": "/t/curiousity-design/site.webmanifest", "destination": "/site.webmanifest" },
+    { "source": "/t/curiousity-design/transparent.png", "destination": "/transparent.png" },
+    { "source": "/t/curiousity-design", "destination": "/index.html" },
+    { "source": "/t/curiousity-design/:path*", "destination": "/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [

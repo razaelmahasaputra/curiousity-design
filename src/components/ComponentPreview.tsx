@@ -230,7 +230,7 @@ function AvatarDemo() {
     <div className="flex flex-wrap items-center gap-4">
       <Avatar fallback="RF" />
       <Avatar fallback="?" />
-      <Avatar src="/transparent.png" alt="Curiosity Design brand mark" className="w-12 h-12" />
+      <Avatar src={`${import.meta.env.BASE_URL}transparent.png`} alt="Curiosity Design brand mark" className="w-12 h-12" />
     </div>
   );
 }
