@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "type": "registry:ui",
+  "title": "Input",
+  "description": "Curiosity Design input component.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "input.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ninterface InputProps extends Omit<\n  React.ComponentPropsWithoutRef<\"input\">,\n  \"size\"\n> {\n  as?: \"input\";\n  size?: \"sm\" | \"md\" | \"lg\";\n}\n\ninterface TextareaProps extends Omit<\n  React.ComponentPropsWithoutRef<\"textarea\">,\n  \"size\"\n> {\n  as: \"textarea\";\n  size?: \"sm\" | \"md\" | \"lg\";\n}\n\ntype InputComponentProps = InputProps | TextareaProps;\n\nfunction Input({ className, as = \"input\", ...props }: InputComponentProps) {\n  const Component = as === \"textarea\" ? \"textarea\" : \"input\";\n  return (\n    <Component\n      type={as === \"textarea\" ? undefined : (props as any).type}\n      className={cn(\n        // Curiosity Design: square corners, navy canvas surface, neutral border,\n        // favicon-blue focus ring. No rounded UI anywhere.\n        \"flex w-full rounded-none border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors duration-150 ease-out disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus)] disabled:bg-[var(--surface-muted)]\",\n        as === \"textarea\" && \"resize-none\",\n        className,\n      )}\n      {...(props as Record<string, unknown>)}\n    />\n  );\n}\n\nexport { Input };\nexport type { InputProps, TextareaProps };\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "lib/utils.ts",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib"
+    }
+  ]
+}

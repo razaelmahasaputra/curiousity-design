@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "description": "Curiosity Design skeleton component.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "skeleton.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ninterface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {\n  className?: string;\n}\n\nfunction Skeleton({ className, ...props }: SkeletonProps) {\n  return (\n    <div\n      {...props}\n      className={cn(\n        // Curiosity Design: square corners (no radius), surface-muted fill,\n        // opacity pulse signals pending state. Geometry comes from h/w classes.\n        \"skeleton-bar rounded-none\",\n        className,\n      )}\n    />\n  );\n}\n\nexport { Skeleton };\nexport type { SkeletonProps };\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "lib/utils.ts",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib"
+    }
+  ]
+}

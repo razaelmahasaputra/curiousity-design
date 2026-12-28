@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "language-badge",
+  "type": "registry:ui",
+  "title": "Language Badge",
+  "description": "Curiosity Design language-badge component.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "@iconify/react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "language-badge.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\nimport { Icon } from \"@iconify/react\";\n\n// Standalone language badge: reusable di ProjectCard, AboutPage, atau halaman lain.\n// Tidak ada radius (rounded-none), pakai variabel Curiosity Design, dan ikon\n// dekoratif via Iconify (tidak mengubah warna karena brand SVG bukan kontras token).\ninterface LanguageBadgeProps {\n  language: string;\n  icon?: string;\n  className?: string;\n}\n\nexport function LanguageBadge({\n  language,\n  icon,\n  className,\n}: LanguageBadgeProps) {\n  return (\n    <span\n      className={cn(\n        \"inline-flex items-center rounded-none border px-2 py-0.5 text-xs font-semibold whitespace-nowrap transition-colors duration-150 ease-out\",\n        \"border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text-primary)]\",\n        className,\n      )}\n    >\n      {icon ? (\n        <Icon\n          icon={icon}\n          width={14}\n          height={14}\n          className=\"shrink-0 mr-1.5\"\n          aria-hidden=\"true\"\n        />\n      ) : null}\n      {language}\n    </span>\n  );\n}\n\nexport type { LanguageBadgeProps };\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "lib/utils.ts",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib"
+    }
+  ]
+}

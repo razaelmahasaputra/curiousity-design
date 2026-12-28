@@ -1,0 +1,384 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Curiosity Design (ADR 0005): one dark navy canvas, favicon blue as the only
+   action accent, square geometry with a fox-facet cut on top-right of cards and
+   primary buttons. No light mode, no theme toggle. Token pairs are the same
+   values as the Curiosity Design source project. */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: dark;
+  accent-color: var(--accent-solid);
+  scrollbar-color: var(--border) var(--bg);
+  scrollbar-width: thin;
+
+  --bg: #030409;
+  --grad-1: #030409;
+  --grad-2: #030409;
+  --surface: #030409;
+  --surface-muted: #0b0d12;
+  --text-primary: #ffffff;
+  --text-secondary: #b6bcc8;
+  --text-muted: #858b99;
+  --border: #4d566b;
+  --accent: #7393e8;
+  --accent-solid: #193d9a;
+  --accent-fg: #ffffff;
+  --focus: #8fb0ff;
+
+  --glass-bg: rgba(3, 4, 9, 0.55);
+  --glass-border: color-mix(in srgb, var(--text-primary) 12%, transparent);
+  --glass-blur: blur(12px) saturate(120%);
+  --glass-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.35);
+
+  /* shadcn aliases mapped to Curiosity Design tokens */
+  --background: var(--bg);
+  --foreground: var(--text-primary);
+  --card: var(--surface);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent-solid);
+  --primary-foreground: var(--accent-fg);
+  --secondary: var(--surface-muted);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--surface-muted);
+  --muted-foreground: var(--text-secondary);
+  --accent-foreground: var(--accent-fg);
+  --destructive: #7f1d1d;
+  --input: var(--border);
+  --ring: var(--focus);
+  --radius: 0px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg);
+  color: var(--text-primary);
+  caret-color: var(--accent);
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+}
+
+html {
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection {
+  background: var(--accent-solid);
+  color: var(--accent-fg);
+}
+::placeholder {
+  color: var(--text-muted);
+}
+::marker {
+  color: var(--accent);
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 0;
+  border: 2px solid var(--bg);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.skip-link:focus-visible {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  z-index: 100;
+  width: auto;
+  height: auto;
+  padding: 10px 16px;
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+main {
+  scroll-margin-top: calc(5rem + env(safe-area-inset-top));
+}
+
+a[href],
+button,
+summary,
+select,
+label[for],
+input[type="checkbox"],
+input[type="radio"],
+[role="button"],
+[role="tab"],
+[role="switch"] {
+  cursor: pointer;
+}
+button:disabled,
+a[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Fox-facet cut on the top-right corner of cards and primary buttons only. */
+.facet-cut {
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
+}
+.facet-cut-sm {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+.facet-edge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 37px;
+  height: 1px;
+  background: var(--border);
+  transform: translateX(50%) rotate(45deg);
+  pointer-events: none;
+}
+.facet-edge-sm {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 20px;
+  height: 1px;
+  background: var(--border);
+  transform: translateX(50%) rotate(45deg);
+  pointer-events: none;
+}
+
+.press-bounce {
+  transition:
+    transform 180ms cubic-bezier(0.34, 1.4, 0.64, 1),
+    filter 150ms ease-out,
+    background-color 150ms ease-out,
+    color 150ms ease-out,
+    border-color 150ms ease-out;
+}
+
+[data-active="true"] .bottom-navbar-icon {
+  animation: navbar-icon-active 300ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+@keyframes navbar-icon-active {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-active="true"] .bottom-navbar-icon {
+    animation: none;
+  }
+}
+
+.skeleton-bar {
+  background: var(--surface-muted);
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-bar {
+    animation: none;
+  }
+}
+
+.liquid-bg-blob {
+  display: none !important;
+}
+
+a[href],
+button,
+summary,
+select,
+label[for],
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+button:not(:disabled):active,
+a[href]:active,
+[role="button"]:active {
+  scale: 0.97;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+dialog[open] {
+  animation: dialog-in 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+dialog[open]::backdrop {
+  background: rgba(3, 4, 9, 0.6);
+  animation: backdrop-in 200ms ease-out;
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    scale: 0.98;
+    filter: blur(4px);
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .glass-panel {
+    background: var(--surface);
+    border-color: var(--border);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border: var(--text-primary);
+    --glass-border: var(--text-primary);
+    --text-muted: var(--text-secondary);
+  }
+  .glass-panel {
+    background: var(--surface);
+  }
+}
+
+@media (max-width: 768px) {
+  * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .glass-panel {
+    background-color: var(--surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+option {
+  background-color: var(--surface);
+  color: var(--text-primary);
+}
+
+@theme inline {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bottom-navbar",
+  "type": "registry:ui",
+  "title": "Bottom Navbar",
+  "description": "Curiosity Design bottom-navbar component.",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "bottom-navbar.tsx",
+      "content": "import * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\nimport { Home, User, Mail, type LucideProps } from \"lucide-react\";\n\nconst ICONS: Record<string, React.ComponentType<LucideProps>> = {\n  home: Home,\n  about: User,\n  contact: Mail,\n};\n\ninterface BottomNavbarItem {\n  href: string;\n  label: string;\n  icon: keyof typeof ICONS;\n}\n\ninterface BottomNavbarProps\n  extends\n    VariantProps<typeof bottomNavbarVariants>,\n    React.HTMLAttributes<HTMLElement> {\n  items: BottomNavbarItem[];\n  activeIndex: number;\n  onItemClick: (index: number, item: BottomNavbarItem) => void;\n}\n\nconst bottomNavbarVariants = cva(\n  // Curiosity Design: fixed bottom, navy canvas, square corners (no radius),\n  // top border separates from content, safe-area inset for mobile browser chrome.\n  \"fixed bottom-0 left-0 right-0 z-40 bg-[var(--bg)] border-t border-[var(--border)] px-2 pb-[env(safe-area-inset-bottom)] pt-1.5 flex items-center justify-around\",\n  {\n    variants: {\n      size: {\n        sm: \"h-16 gap-1\",\n        md: \"h-20 gap-2\",\n        lg: \"h-24 gap-3\",\n      },\n    },\n    defaultVariants: {\n      size: \"md\",\n    },\n  },\n);\n\nconst BottomNavbarItem = ({\n  item,\n  index,\n  activeIndex,\n  onItemClick,\n}: {\n  item: BottomNavbarItem;\n  index: number;\n  activeIndex: number;\n  onItemClick: BottomNavbarProps[\"onItemClick\"];\n}) => {\n  const Icon = ICONS[item.icon];\n  const isActive = activeIndex === index;\n\n  return (\n    <button\n      type=\"button\"\n      onClick={() => onItemClick(index, item)}\n      aria-current={isActive ? \"page\" : undefined}\n      aria-label={item.label}\n      data-active={isActive}\n      className={cn(\n        \"flex flex-col items-center justify-center gap-0.5 px-2 py-1.5 rounded-none min-w-[44px] min-h-[44px] cursor-pointer transition-colors duration-150 ease-out disabled:pointer-events-none disabled:opacity-50 press-bounce focus-visible:outline-2 focus-visible:outline-[var(--focus)] focus-visible:outline-offset-2\",\n        isActive ? \"text-[var(--accent)]\" : \"text-[var(--text-secondary)]\",\n      )}\n    >\n      <Icon\n        className={cn(\n          \"bottom-navbar-icon w-5 h-5 shrink-0 transition-all duration-200 ease-out\",\n          isActive ? \"text-[var(--accent)]\" : \"text-[var(--text-secondary)]\",\n        )}\n        aria-hidden=\"true\"\n      />\n      <span\n        className={cn(\n          \"text-[10px] leading-none font-medium transition-colors duration-150 ease-out\",\n          isActive\n            ? \"font-semibold text-[var(--accent)]\"\n            : \"font-normal text-[var(--text-secondary)]\",\n        )}\n      >\n        {item.label}\n      </span>\n    </button>\n  );\n};\n\nfunction BottomNavbar({\n  items,\n  activeIndex,\n  onItemClick,\n  className,\n  size = \"md\",\n  ...props\n}: BottomNavbarProps) {\n  return (\n    <nav\n      {...props}\n      className={cn(bottomNavbarVariants({ size }), className)}\n      aria-label=\"Bottom navigation\"\n    >\n      {items.map((item, index) => (\n        <BottomNavbarItem\n          key={item.href}\n          item={item}\n          index={index}\n          activeIndex={activeIndex}\n          onItemClick={onItemClick}\n        />\n      ))}\n    </nav>\n  );\n}\n\nexport { BottomNavbar, bottomNavbarVariants };\nexport type { BottomNavbarItem, BottomNavbarProps };\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "lib/utils.ts",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib"
+    }
+  ]
+}

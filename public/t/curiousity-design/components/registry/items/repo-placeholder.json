@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "repo-placeholder",
+  "type": "registry:ui",
+  "title": "Repo Placeholder",
+  "description": "Curiosity Design repo-placeholder component.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "repo-placeholder.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\nimport { Skeleton } from \"./skeleton\";\n\n// Placeholder standalone untuk state repo: empty, loading, atau error.\n// Digunakan saat data GitHub belum tersedia, kosong, atau gagal dimuat.\n// Tidak ada radius (rounded-none), pakai variabel Curiosity Design, dan\n// skeleton-bar untuk animasi pending.\ninterface RepoPlaceholderProps {\n  variant?: \"empty\" | \"loading\" | \"error\";\n  label?: string;\n  onRetry?: () => void;\n  className?: string;\n}\n\nexport function RepoPlaceholder({\n  variant = \"empty\",\n  label,\n  onRetry,\n  className,\n}: RepoPlaceholderProps) {\n  const isLoading = variant === \"loading\";\n  const isError = variant === \"error\";\n  const isEmpty = variant === \"empty\";\n\n  return (\n    <div\n      className={cn(\n        \"glass-panel facet-cut relative rounded-none p-5 flex flex-col h-full\",\n        className,\n      )}\n    >\n      <span aria-hidden=\"true\" className=\"facet-edge\" />\n\n      {/* Loading state: skeleton bars mirror real card geometry. */}\n      {isLoading ? (\n        <div\n          role=\"status\"\n          aria-busy={true}\n          aria-label={label ?? \"Loading repository\"}\n        >\n          <div className=\"flex items-start justify-between gap-3\">\n            <Skeleton className=\"h-6 w-2/3\" />\n            <Skeleton className=\"h-4 w-10 shrink-0\" />\n          </div>\n          <div className=\"mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5\">\n            <Skeleton className=\"flex items-center gap-1.5\">\n              <Skeleton className=\"h-4 w-4 rounded-none\" />\n              <Skeleton className=\"h-3 w-20\" />\n            </Skeleton>\n            <Skeleton className=\"h-[22px] w-24 rounded-none\" />\n          </div>\n          <div className=\"mt-3 flex-grow flex flex-col gap-1.5\">\n            <Skeleton className=\"h-5 w-full\" />\n            <Skeleton className=\"h-5 w-full\" />\n            <Skeleton className=\"h-5 w-3/4\" />\n          </div>\n          <div className=\"mt-4 pt-1\">\n            <Skeleton className=\"h-[38px] w-full rounded-none\" />\n          </div>\n        </div>\n      ) : null}\n\n      {/* Empty state: honest, never resembles data (no invented numbers). */}\n      {isEmpty ? (\n        <div\n          role=\"status\"\n          aria-label={label ?? \"No repositories\"}\n          className=\"flex flex-col items-center justify-center py-16 text-center\"\n        >\n          <p className=\"text-sm text-[var(--text-secondary)]\">\n            {label ?? \"No repositories to show.\"}\n          </p>\n        </div>\n      ) : null}\n\n      {/* Error state: playful tone but explicit failure + retry action. */}\n      {isError ? (\n        <div role=\"alert\" aria-label={label ?? \"Failed to load repository\"}>\n          <p className=\"text-sm text-[var(--text-secondary)] mb-4\">\n            {label ?? \"The fox couldn't load the repository.\"}\n          </p>\n          {onRetry ? (\n            <button\n              type=\"button\"\n              onClick={onRetry}\n              className=\"inline-flex items-center justify-center gap-2 rounded-none border border-[var(--accent-solid)] bg-[var(--accent-solid)] px-4 py-2 text-sm font-semibold text-[var(--accent-fg)] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-[var(--focus)] focus-visible:outline-offset-2 cursor-pointer press-bounce\"\n              aria-label=\"Retry loading repository\"\n            >\n              <span aria-hidden=\"true\" className=\"facet-edge-sm\" />\n              Try again\n            </button>\n          ) : null}\n        </div>\n      ) : null}\n    </div>\n  );\n}\n\nexport type { RepoPlaceholderProps };\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "lib/utils.ts",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib"
+    }
+  ]
+}

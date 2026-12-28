@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "link",
+  "type": "registry:ui",
+  "title": "Link",
+  "description": "Curiosity Design link component.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "link.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ninterface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {}\n\nfunction Link({ className, ...props }: LinkProps) {\n  return (\n    <a\n      className={cn(\n        // Curiosity Design: inline link, favicon-blue accent, no underline by\n        // default (underline on hover), focus-visible ring for keyboard.\n        \"inline-flex items-center cursor-pointer transition-colors duration-150 ease-out text-[var(--accent)] hover:text-[var(--accent-solid)] focus-visible:outline-2 focus-visible:outline-[var(--focus)] focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Link };\nexport type { LinkProps };\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "lib/utils.ts",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib"
+    }
+  ]
+}

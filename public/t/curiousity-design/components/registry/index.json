@@ -1,0 +1,151 @@
+[
+  {
+    "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+    "name": "button",
+    "type": "registry:ui",
+    "title": "Button",
+    "description": "Curiosity Design button component.",
+    "dependencies": [
+      "class-variance-authority",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": []
+  },
+  {
+    "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+    "name": "card",
+    "type": "registry:ui",
+    "title": "Card",
+    "description": "Curiosity Design card component.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": []
+  },
+  {
+    "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+    "name": "input",
+    "type": "registry:ui",
+    "title": "Input",
+    "description": "Curiosity Design input component.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": []
+  },
+  {
+    "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+    "name": "badge",
+    "type": "registry:ui",
+    "title": "Badge",
+    "description": "Curiosity Design badge component.",
+    "dependencies": [
+      "class-variance-authority",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": []
+  },
+  {
+    "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+    "name": "dialog",
+    "type": "registry:ui",
+    "title": "Dialog",
+    "description": "Curiosity Design dialog component.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": []
+  },
+  {
+    "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+    "name": "avatar",
+    "type": "registry:ui",
+    "title": "Avatar",
+    "description": "Curiosity Design avatar component.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": []
+  },
+  {
+    "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+    "name": "separator",
+    "type": "registry:ui",
+    "title": "Separator",
+    "description": "Curiosity Design separator component.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": []
+  },
+  {
+    "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+    "name": "link",
+    "type": "registry:ui",
+    "title": "Link",
+    "description": "Curiosity Design link component.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": []
+  },
+  {
+    "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+    "name": "skeleton",
+    "type": "registry:ui",
+    "title": "Skeleton",
+    "description": "Curiosity Design skeleton component.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": []
+  },
+  {
+    "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+    "name": "language-badge",
+    "type": "registry:ui",
+    "title": "Language Badge",
+    "description": "Curiosity Design language-badge component.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge",
+      "@iconify/react"
+    ],
+    "registryDependencies": []
+  },
+  {
+    "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+    "name": "repo-placeholder",
+    "type": "registry:ui",
+    "title": "Repo Placeholder",
+    "description": "Curiosity Design repo-placeholder component.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": []
+  },
+  {
+    "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+    "name": "bottom-navbar",
+    "type": "registry:ui",
+    "title": "Bottom Navbar",
+    "description": "Curiosity Design bottom-navbar component.",
+    "dependencies": [
+      "class-variance-authority",
+      "clsx",
+      "tailwind-merge",
+      "lucide-react"
+    ],
+    "registryDependencies": []
+  }
+]

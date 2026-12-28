@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "Avatar",
+  "description": "Curiosity Design avatar component.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "avatar.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ninterface AvatarProps extends React.HTMLAttributes<HTMLImageElement> {\n  src?: string;\n  alt?: string;\n  fallback?: string;\n}\n\nfunction Avatar({ src, alt, fallback, className, ...props }: AvatarProps) {\n  return (\n    <span className={cn(\"relative inline-block shrink-0\", className)}>\n      {src ? (\n        <img\n          src={src}\n          alt={alt ?? \"\"}\n          width={32}\n          height={32}\n          className={cn(\n            \"w-8 h-8 rounded-none object-cover border border-[var(--border)] bg-[var(--surface-muted)]\",\n            className,\n          )}\n          {...props}\n        />\n      ) : null}\n      {!src && (\n        <span\n          className={cn(\n            \"flex items-center justify-center w-8 h-8 rounded-none border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text-muted)] font-medium text-xs\",\n            className,\n          )}\n          aria-hidden=\"true\"\n        >\n          {fallback ?? \"?\"}\n        </span>\n      )}\n    </span>\n  );\n}\n\nexport { Avatar };\nexport type { AvatarProps };\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "lib/utils.ts",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib"
+    }
+  ]
+}
